@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TONY STARK // STARK INDUSTRIES PORTFOLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --primary-glow: rgba(0, 243, 255, 0.4);
+            --danger: #ff0055;
+            --danger-glow: rgba(255, 0, 85, 0.4);
+            --warning: #ffb700;
+            --bg-dark: #030813;
+            --panel-bg: rgba(3, 15, 30, 0.75);
+            --border-glow: 0 0 15px rgba(0, 243, 255, 0.2);
+            --scanline: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0, 243, 255, 0.05) 50%, rgba(0, 243, 255, 0.05));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--primary);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scanlines Overlay */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: var(--scanline);
+            z-index: 9999;
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Background grid */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(0);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 40px; }
+        }
+
+        /* HUD Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 2px solid var(--primary);
+            background: linear-gradient(180deg, rgba(0,243,255,0.1) 0%, transparent 100%);
+            box-shadow: var(--border-glow);
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            border: 1px solid var(--primary);
+            padding: 4px 12px;
+            background: rgba(0,243,255,0.1);
+            box-shadow: inset 0 0 10px var(--primary-glow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.2; transform: scale(0.8); }
+        }
+
+        /* Main Layout */
+        main {
+            display: grid;
+            grid-template-columns: 320px 1fr 320px;
+            gap: 20px;
+            padding: 20px;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: inset var(--border-glow), var(--border-glow);
+            position: relative;
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 10px; height: 10px;
+            border-top: 2px solid var(--primary);
+            border-left: 2px solid var(--primary);
+        }
+        .panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0; width: 10px; height: 10px;
+            border-bottom: 2px solid var(--primary);
+            border-right: 2px solid var(--primary);
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            border-bottom: 1px dashed var(--primary);
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Center Stage / Arc Reactor & Hologram */
+        .center-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .arc-reactor-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-top: 10px;
+            filter: drop-shadow(0 0 20px var(--primary));
+            transition: filter 0.3s;
+        }
+
+        .arc-reactor-container:hover {
+            filter: drop-shadow(0 0 35px var(--primary));
+        }
+
+        /* Arc Reactor CSS drawing */
+        .arc-reactor {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+
+        .core {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #fff, 0 0 60px var(--primary), 0 0 100px var(--primary);
+            position: absolute;
+            animation: corePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes corePulse {
+            0%, 100% { transform: scale(0.9); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px dashed rgba(0, 243, 255, 0.6);
+        }
+
+        .ring-1 { width: 100%; height: 100%; animation: spin 15s linear infinite; }
+        .ring-2 { width: 80%; height: 80%; border: 3px solid var(--primary); border-top-color: transparent; border-bottom-color: transparent; animation: spin-reverse 10s linear infinite; }
+        .ring-3 { width: 60%; height: 60%; border: 2px dotted #fff; animation: spin 8s linear infinite; }
+
+        .coil {
+            position: absolute;
+            width: 12px;
+            height: 30px;
+            background: linear-gradient(0deg, var(--primary), #fff);
+            border-radius: 4px;
+        }
+
+        /* Holographic projection screen */
+        .holo-display {
+            flex: 1;
+            width: 100%;
+            border: 1px solid rgba(0,243,255,0.3);
+            background: rgba(0, 243, 255, 0.02);
+            margin: 15px 0;
+            border-radius: 4px;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .holo-display::before {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(0deg, transparent, rgba(0,243,255,0.05), transparent);
+            transform: translateY(-100%);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .holo-text-lg {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .holo-text-sm {
+            font-size: 0.9rem;
+            color: rgba(0,243,255,0.8);
+            letter-spacing: 2px;
+        }
+
+        /* Interactive Menu / Navigation System */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .hud-btn {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hud-btn:hover, .hud-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--primary);
+            font-weight: bold;
+        }
+
+        .hud-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 5px; height: 5px;
+            background: #fff;
+        }
+
+        /* Diagnostics & Stats */
+        .stat-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .stat-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(0,243,255,0.1);
+            border: 1px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
+            width: 0%;
+            transition: width 1s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* Terminal / Log Box */
+        .terminal-box {
+            background: rgba(0,0,0,0.5);
+            border: 1px dashed rgba(0,243,255,0.4);
+            padding: 10px;
+            font-size: 0.8rem;
+            height: 140px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .terminal-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .terminal-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+        }
+
+        .log-entry {
+            color: rgba(0, 243, 255, 0.8);
+            line-height: 1.2;
+        }
+        .log-entry.warn { color: var(--warning); }
+        .log-entry.success { color: #00ff66; }
+
+        /* Project / Armor Specs Cards */
+        .specs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .specs-list::-webkit-scrollbar { width: 4px; }
+        .specs-list::-webkit-scrollbar-thumb { background: var(--primary); }
+
+        .spec-card {
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            background: rgba(0, 243, 255, 0.02);
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .spec-card:hover {
+            border-color: var(--primary);
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateX(5px);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .spec-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .spec-card p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Jarvis Audio Waveform */
+        .waveform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 30px;
+            margin-top: 5px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            background: var(--primary);
+            animation: waveAnim 1s infinite ease-in-out alternate;
+        }
+
+        @keyframes waveAnim {
+            0% { height: 4px; opacity: 0.3; }
+            100% { height: 25px; opacity: 1; }
+        }
+
+        /* Footer HUD */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 30px;
+            border-top: 1px solid rgba(0,243,255,0.3);
+            font-size: 0.75rem;
+            background: rgba(3, 8, 19, 0.9);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+                height: auto;
+            }
+            body {
+                height: auto;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <!-- HUD Header -->
+    <header>
+        <div class="brand">
+            <div class="pulse-dot"></div>
+            <h1>STARK // MARK-L5</h1>
+        </div>
+        <div class="status-indicators">
+            <div class="status-badge">JARVIS: <span style="color:#00ff66">ONLINE</span></div>
+            <div class="status-badge">REACTOR: <span id="header-output">100%</span></div>
+            <div class="status-badge">DEFENSE: <span style="color:#00f3ff">ACTIVE</span></div>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main>
+        <!-- LEFT PANEL: SYSTEM DIAGNOSTICS & STATUS -->
+        <section class="panel">
+            <div class="panel-title">
+                <span>SYSTEM DIAGNOSTICS</span>
+                <span>[SYS_01]</span>
+            </div>
+            
+            <div class="stat-bars">
+                <div class="stat-row">
+                    <div class="stat-info"><span>POWER INTEGRITY</span><span id="val-power">98%</span></div>
+                    <div class="bar-container"><div class="bar-fill" id="fill-power" style="width: 98%;"></div></div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-info"><span>REPULSER CAPACITY</span><span id="val-repulser">100%</span></div>
+                    <div class="bar-container"><div class="bar-fill" id="fill-repulser" style="width: 100%;"></div></div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-info"><span>NANO-BOT DENSITY</span><span id="val-nano">85%</span></div>
+                    <div class="bar-container"><div class="bar-fill" id="fill-nano" style="width: 85%;"></div></div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-info"><span>THERMAL STABILITY</span><span id="val-thermal">92%</span></div>
+                    <div class="bar-container"><div class="bar-fill" id="fill-thermal" style="width: 92%;"></div></div>
+                </div>
+            </div>
+
+            <div class="panel-title" style="margin-top: 10px;">
+                <span>SECURITY LOGS</span>
+                <span>[LOGS]</span>
+            </div>
+            
+            <div class="terminal-box" id="terminal">
+                <div class="log-entry success">[00:00:01] INITIALIZING STARK OS...</div>
+                <div class="log-entry">[00:00:02] ESTABLISHING NEURAL LINK...</div>
+                <div class="log-entry success">[00:00:03] BIOMETRIC VERIFIED: TONY STARK.</div>
+                <div class="log-entry warn">[00:00:04] WARNING: THOR UNANNOUNCED VISITOR.</div>
+                <div class="log-entry">[00:00:05] HOLOGRAPHIC SUITE LOADED.</div>
+            </div>
+
+            <div style="margin-top: auto;">
+                <div style="font-size: 0.8rem; margin-bottom: 5px;">JARVIS VOICE MATRIX</div>
+                <div class="waveform" id="waveform">
+                    <!-- generated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER STAGE: ARC REACTOR & INTERACTIVE HOLOGRAM -->
+        <section class="panel center-stage">
+            <div class="panel-title" style="width: 100%;">
+                <span>REACTOR CORE // HOLOGRAPHIC INTERFACE</span>
+                <span>[CORE_CTRL]</span>
+            </div>
+
+            <!-- Interactive Arc Reactor -->
+            <div class="arc-reactor-container" id="reactor-trigger" title="Click to Surge Power">
+                <div class="arc-reactor">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                    <!-- Coils placement handled dynamically or styled directly -->
+                    <div class="coil" style="transform: rotate(0deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(45deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(90deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(135deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(180deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(225deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(270deg) translateY(-70px)"></div>
+                    <div class="coil" style="transform: rotate(315deg) translateY(-70px)"></div>
+                    <div class="core"></div>
+                </div>
+            </div>
+
+            <!-- Holographic Screen Output -->
+            <div class="holo-display" id="holo-screen">
+                <div class="holo-text-lg" id="holo-title">WELCOME, BOSS</div>
+                <div class="holo-text-sm" id="holo-subtitle">SELECT A MODULE TO PROJECT DATA</div>
+            </div>
+
+            <!-- Menu System -->
+            <div class="menu-grid">
+                <button class="hud-btn active" onclick="switchHolo('profile')">PROFILE // BIO</button>
+                <button class="hud-btn" onclick="switchHolo('skills')">TECH STACK</button>
+                <button class="hud-btn" onclick="switchHolo('projects')">ARMOR SUITS</button>
+                <button class="hud-btn" onclick="switchHolo('contact')">SECURE COMM</button>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: PROJECTS / ARMOR SPECS -->
+        <section class="panel">
+            <div class="panel-title">
+                <span>PROJECT DATABASE</span>
+                <span>[ARMORY]</span>
+            </div>
+
+            <div class="specs-list" id="specs-list">
+                <!-- Dynamically populated or static cards -->
+                <div class="spec-card" onclick="loadProjectDetail('Mark VII', 'Deployment via pod-pack, heavy artillery configuration, high maneuverability in high-altitude combat.')">
+                    <h4>MARK VII // PROTOTYPE</h4>
+                    <p>Tactical deployable pod suit built for modular combat utility.</p>
+                </div>
+                <div class="spec-card" onclick="loadProjectDetail('Hulkbuster', 'Heavy-lifting modular frame designed to restrain enraged gamma-radiation subjects.')">
+                    <h4>MARK XLIV // HULKBUSTER</h4>
+                    <p>Heavy containment exo-frame with orbital Veronica backup.</p>
+                </div>
+                <div class="spec-card" onclick="loadProjectDetail('Nanotech MK-L', 'Advanced nanotechnology capable of forming any weapon or shield on the fly via thought command.')">
+                    <h4>MARK L // NANOTECH</h4>
+                    <p>Fluid adaptive armor stored directly inside housing node.</p>
+                </div>
+                <div class="spec-card" onclick="loadProjectDetail('EDITH System', 'Even Dead I\'d The Incredible Hero. Global satellite tactical defense and drone network.')">
+                    <h4>E.D.I.T.H. // SATELLITE</h4>
+                    <p>Orbital defense grid with tactical AR targeting interface.</p>
+                </div>
+            </div>
+
+            <div class="panel-title" style="margin-top: auto;">
+                <span>GLOBAL TARGETING</span>
+                <span>[GEO]</span>
+            </div>
+            <div style="font-size: 0.75Rrem; color: rgba(0,243,255,0.7); text-align: center; border: 1px dashed var(--primary); padding: 5px;">
+                LOC: MALIBU MANSION // SECURE
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div>STARK INDUSTRIES // ALL RIGHTS RESERVED</div>
+        <div id="clock">00:00:00 UTC</div>
+        <div>SEC_HASH: 0x89F4...C1</div>
+    </footer>
+
+    <!-- JavaScript HUD Logic -->
+    <script>
+        // Generate Audio Waveform Bars
+        const waveform = document.getElementById('waveform');
+        for (let i = 0; i < 35; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'wave-bar';
+            bar.style.animationDuration = (0.3 + Math.random() * 0.7) + 's';
+            waveform.appendChild(bar);
+        }
+
+        // Live Clock & System Status Ticker
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toUTCString().split(' ')[4] + ' UTC';
+        }, 1000);
+
+        // Terminal log generator simulation
+        const logs = [
+            "SCANNING PERIMETER... CLEAR.",
+            "OPTIMIZING PLASMA CATALYSTS...",
+            "STARKNET ENCRYPTION: SECURE.",
+            "DOWNLOADING AVENGERS PROTOCOLS...",
+            "REPULSER EFFICIENCY AT 99.8%.",
+            "QUANTUM FLUIDITY: STABLE."
+        ];
+
+        setInterval(() => {
+            const terminal = document.getElementById('terminal');
+            const randomLog = logs[Math.floor(Math.random() * logs.length)];
+            const timeStr = new Date().toTimeString().split(' ')[0];
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            div.innerText = `[${timeStr}] ${randomLog}`;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+            if(terminal.children.length > 20) {
+                terminal.removeChild(terminal.firstChild);
+            }
+        }, 4500);
+
+        // Holographic Data Switcher
+        const holoData = {
+            profile: {
+                title: "TONY STARK // CEO",
+                subtitle: "GENIUS, BILLIONAIRE, PLAYBOY, PHILANTHROPIST. LEAD ARCHITECT OF STARK INDUSTRIES & THE AVENGERS."
+            },
+            skills: {
+                title: "TECH STACK & EXPERTISE",
+                subtitle: "QUANTUM MECHANICS, ARTIFICIAL INTELLIGENCE, NANOTECHNOLOGY, PLASMA PHYSICS, AR WEAPONRY."
+            },
+            projects: {
+                title: "ACTIVE ARMOR DEPLOYMENT",
+                subtitle: "OVER 85 CUSTOM SUITS ENGINEERED. CURRENTLY EQUIPPED WITH NANOTECH MARK-L PROTOCOL."
+            },
+            contact: {
+                title: "SECURE TRANSMISSION",
+                subtitle: "FREQUENCY: 472.9 MHz // LOCATION: MALIBU FACILITY // CALL J.A.R.V.I.S."
+            }
+        };
+
+        function switchHolo(type) {
+            // Update active buttons
+            document.querySelectorAll('.hud-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update hologram screen content with a cool flicker effect
+            const titleEl = document.getElementById('holo-title');
+            const subEl = document.getElementById('holo-subtitle');
+            
+            titleEl.style.opacity = 0;
+            subEl.style.opacity = 0;
+
+            setTimeout(() => {
+                titleEl.innerText = holoData[type].title;
+                subEl.innerText = holoData[type].subtitle;
+                titleEl.style.opacity = 1;
+                subEl.style.opacity = 1;
+            }, 150);
+
+            addLog(`HOLO-DECK SWITCHED TO: ${type.toUpperCase()}`);
+        }
+
+        function loadProjectDetail(title, desc) {
+            const titleEl = document.getElementById('holo-title');
+            const subEl = document.getElementById('holo-subtitle');
+            titleEl.innerText = title.toUpperCase();
+            subEl.innerText = desc;
+            addLog(`LOADED SPECS FOR: ${title}`);
+        }
+
+        // Arc Reactor Surge Interaction
+        const reactorTrigger = document.getElementById('reactor-trigger');
+        let reactorBoosted = false;
+
+        reactorTrigger.addEventListener('click', () => {
+            const powerVal = document.getElementById('val-power');
+            const fillPower = document.getElementById('fill-power');
+            const headerOutput = document.getElementById('header-output');
+            const core = document.querySelector('.core');
+
+            if (!reactorBoosted) {
+                reactorBoosted = true;
+                powerVal.innerText = "OVERLOAD (150%)";
+                fillPower.style.width = "100%";
+                fillPower.style.background = "var(--warning)";
+                headerOutput.innerText = "150% SURGE";
+                headerOutput.style.color = "var(--warning)";
+                core.style.boxShadow = "0 0 50px #fff, 0 0 100px var(--warning), 0 0 150px var(--warning)";
+                addLog("WARNING: ARC REACTOR OVERDRIVE ENGAGED!");
+            } else {
+                reactorBoosted = false;
+                powerVal.innerText = "98%";
+                fillPower.style.width = "98%";
+                fillPower.style.background = "var(--primary)";
+                headerOutput.innerText = "100%";
+                headerOutput.style.color = "var(--primary)";
+                core.style.boxShadow = "0 0 30px #fff, 0 0 60px var(--primary), 0 0 100px var(--primary)";
+                addLog("REACTOR RETURNED TO NOMINAL OUTPUT.");
+            }
+        });
+
+        function addLog(text) {
+            const terminal = document.getElementById('terminal');
+            const timeStr = new Date().toTimeString().split(' ')[0];
+            const div = document.createElement('div');
+            div.className = 'log-entry warn';
+            div.innerText = `[${timeStr}] ${text}`;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // Initialize progress bars entry animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('fill-power').style.width = '98%';
+                document.getElementById('fill-repulser').style.width = '100%';
+                document.getElementById('fill-nano').style.width = '85%';
+                document.getElementById('fill-thermal').style.width = '92%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
